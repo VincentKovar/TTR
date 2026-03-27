@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTR - The Tech Recruiters | Interview Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        :root {
+            --ttr-black: #000000;
+            --ttr-white: #FFFFFF;
+            --ttr-yellow: #FFFF00;
+            --ttr-gray: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111;
+            color: var(--ttr-white);
+            margin: 0;
+            padding: 0;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 850px;
+            min-height: 1100px;
+            background: var(--ttr-black);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #333;
+        }
+
+        /* Branding: TTR Compressed Logo */
+        .ttr-logo {
+            font-weight: 700;
+            font-size: 42px;
+            letter-spacing: -6px; /* Compressed letters */
+            display: inline-block;
+            line-height: 1;
+            color: var(--ttr-white);
+        }
+
+        .section-header {
+            background-color: var(--ttr-yellow);
+            color: var(--ttr-black);
+            padding: 8px 16px;
+            display: inline-block;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .outline-box {
+            border: 1px solid var(--ttr-white);
+            padding: 20px;
+            position: relative;
+        }
+
+        .yellow-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--ttr-yellow);
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* Geometric Motif Backgrounds */
+        .geo-shape-1 {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid var(--ttr-yellow);
+            top: -50px;
+            right: -50px;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .geo-shape-2 {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: var(--ttr-yellow);
+            bottom: 40px;
+            right: -20px;
+            opacity: 0.2;
+        }
+
+        .interactive-prep {
+            background: var(--ttr-gray);
+            border-left: 4px solid var(--ttr-yellow);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .question-item {
+            border-bottom: 1px solid #333;
+            padding: 12px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .label-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            background: #333;
+            margin-right: 10px;
+            border-radius: 2px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        @media print {
+            body { background: white; }
+            .page { border: none; margin: 0; width: 100%; height: 100%; box-shadow: none; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print text-center py-4 bg-black border-b border-zinc-800 sticky top-0 z-50">
+        <button onclick="window.print()" class="px-6 py-2 bg-yellow-400 text-black font-bold rounded-sm hover:bg-yellow-300 transition-colors uppercase text-sm">
+            <i class="fas fa-file-pdf mr-2"></i> Download PDF Blueprint
+        </button>
+    </div>
+
+    <!-- SIDE A: STRATEGIC PREPARATION -->
+    <div class="page">
+        <div class="geo-shape-1"></div>
+        
+        <!-- Header Section -->
+        <div class="flex justify-between items-end mb-16">
+            <div>
+                <div class="ttr-logo">TTR</div>
+                <div class="text-[10px] font-bold tracking-[4px] uppercase opacity-70">The Tech Recruiters</div>
+            </div>
+            <div class="text-right">
+                <h1 class="text-4xl font-black uppercase leading-none">How to Nail<br>Your Tech Prep</h1>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-12">
+            <!-- Left Column: Prep & Body Language -->
+            <div class="col-span-7">
+                <div class="section-header">01 // Interview Prep</div>
+                
+                <div class="space-y-6">
+                    <div class="interactive-prep">
+                        <h4 class="font-black text-xs uppercase mb-1 flex items-center">
+                            <span class="yellow-dot"></span> Digital Ecosystem Research
+                        </h4>
+                        <p class="text-sm leading-relaxed opacity-80">
+                            Research recent blogs and competitors. Crucial: Join company communities on **Discord, LinkedIn, and Twitter**. Understanding their real-time culture is your biggest advantage.
+                        </p>
+                    </div>
+
+                    <div class="interactive-prep">
+                        <h4 class="font-black text-xs uppercase mb-1 flex items-center text-yellow-400">
+                            <span class="yellow-dot bg-white"></span> The Connection Move
+                        </h4>
+                        <p class="text-sm leading-relaxed opacity-80 italic">
+                            "Hi [Name], I've been researching Company XYZ and am looking forward to our discussion tomorrow." — Send this 24hrs before via LinkedIn.
+                        </p>
+                    </div>
+
+                    <div class="interactive-prep">
+                        <h4 class="font-black text-xs uppercase mb-1 flex items-center">
+                            <span class="yellow-dot"></span> Self-Mastery
+                        </h4>
+                        <p class="text-sm leading-relaxed opacity-80">
+                            Define your short and long-term goals. Map these goals directly to how you will help the company succeed.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-12">
+                    <div class="section-header">02 // During the Interview</div>
+                    <div class="outline-box mt-4">
+                        <div class="flex gap-6">
+                            <div class="w-1/2">
+                                <h5 class="font-black text-[10px] uppercase text-yellow-400 mb-2">Remote Presence</h5>
+                                <p class="text-sm opacity-80">**Leaning forward** into the camera signals high engagement. Evaluation is harder remotely—you must over-communicate interest via body language.</p>
+                            </div>
+                            <div class="w-1/2">
+                                <h5 class="font-black text-[10px] uppercase text-yellow-400 mb-2">The Greeting</h5>
+                                <p class="text-sm opacity-80">Wave and smile immediately. Remote warmth starts with the first visual frame.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Stand out facts -->
+            <div class="col-span-5 relative">
+                <div class="border-2 border-yellow-400 p-8 h-full flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-black text-2xl uppercase leading-tight mb-6">What Makes You Stand Out?</h4>
+                        <p class="text-sm opacity-70 mb-8">Arrive **5-10 minutes early** to the virtual lobby. Timeliness in tech is the first metric of reliability.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-[2px] bg-yellow-400"></div>
+                                <span class="text-xs font-bold uppercase tracking-widest">Memorize Resume</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-[2px] bg-yellow-400"></div>
+                                <span class="text-xs font-bold uppercase tracking-widest">Mirror Practice</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-[2px] bg-yellow-400"></div>
+                                <span class="text-xs font-bold uppercase tracking-widest">Values Alignment</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-400 p-4 text-black font-black text-sm uppercase">
+                        Culture is the #1 reason for turnover. Verify alignment early.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-auto flex justify-between items-center text-[10px] font-black tracking-widest uppercase opacity-40">
+            <span>The Tech Recruiters // 2026</span>
+            <span>Prep Strategy Document</span>
+        </div>
+    </div>
+
+    <!-- SIDE B: THE QUESTION DATABASE -->
+    <div class="page">
+        <div class="geo-shape-2"></div>
+        <div class="flex justify-between items-start mb-12">
+            <div class="ttr-logo">TTR</div>
+            <div class="text-right">
+                <div class="section-header">Q & A // Database</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-10">
+            <!-- Sell Yourself Section -->
+            <div>
+                <h3 class="text-xl font-black uppercase mb-6 border-b-4 border-yellow-400 pb-2">01 Sell Yourself</h3>
+                <div class="space-y-1">
+                    <div class="question-item">
+                        <span class="label-tag">Goal</span>
+                        <p class="text-xs font-bold">"Why should we hire you?"</p>
+                    </div>
+                    <div class="question-item">
+                        <span class="label-tag">Story</span>
+                        <p class="text-xs font-bold">"Share a time you were creative and resourceful."</p>
+                    </div>
+                    <div class="question-item">
+                        <span class="label-tag">Self</span>
+                        <p class="text-xs font-bold">"What gets you out of bed in the morning?"</p>
+                    </div>
+                    <div class="question-item">
+                        <span class="label-tag">Challenge</span>
+                        <p class="text-xs font-bold">"What challenges do you like to face?"</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-zinc-900 p-6 rounded-sm border-l-4 border-white">
+                    <h4 class="text-xs font-black uppercase mb-3 text-yellow-400">Caution Checklist</h4>
+                    <p class="text-[11px] leading-relaxed opacity-70">
+                        Interviewers use these to weed out candidates. Be careful with:<br>
+                        • "What do you dislike about your current boss?"<br>
+                        • "Why are you looking for new opportunities?"<br>
+                        • "Have you ever been fired?"
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technical Challenge Section -->
+            <div>
+                <h3 class="text-xl font-black uppercase mb-6 border-b-4 border-white pb-2">02 Tech Challenge</h3>
+                <div class="space-y-1">
+                    <div class="question-item">
+                        <span class="label-tag">Logic</span>
+                        <p class="text-xs font-bold">"Give me an example of a problem you solved and your process."</p>
+                    </div>
+                    <div class="question-item">
+                        <span class="label-tag">Ambiguity</span>
+                        <p class="text-xs font-bold">"How do you feel about an ambiguous work environment?"</p>
+                    </div>
+                    <div class="question-item">
+                        <span class="label-tag">Process</span>
+                        <p class="text-xs font-bold">"How do you organize your week and prioritize work?"</p>
+                    </div>
+                    <div class="question-item">
+                        <span class="label-tag">Management</span>
+                        <p class="text-xs font-bold">"How do you like to be managed?"</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-yellow-400 p-6 text-black">
+                    <h4 class="text-xs font-black uppercase mb-2">The "Stumped" Response</h4>
+                    <p class="text-[11px] leading-tight font-bold">
+                        DO NOT LIE. Highlight that you are coachable. Share examples of when you learned a new technology quickly. Honesty is the only policy in technical debt discussions.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Your Turn Tool -->
+        <div class="mt-12 p-8 border border-zinc-800 bg-zinc-950 relative">
+            <div class="absolute -top-3 -left-3 w-6 h-6 bg-yellow-400"></div>
+            <h3 class="text-2xl font-black uppercase mb-6 italic">Insightful Questions: Your Turn</h3>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h5 class="text-[10px] font-black uppercase text-yellow-400 mb-3 tracking-widest">Focus: The Org</h5>
+                    <ul class="text-[11px] space-y-2 font-bold opacity-80 uppercase">
+                        <li>— "Who is your top competitor and why?"</li>
+                        <li>— "What makes people stay at this company?"</li>
+                        <li>— "What is the vibe of the team environment?"</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-black uppercase text-yellow-400 mb-3 tracking-widest">Focus: The Role</h5>
+                    <ul class="text-[11px] space-y-2 font-bold opacity-80 uppercase">
+                        <li>— "How can I exceed expectations in 90 days?"</li>
+                        <li>— "What made the previous person successful?"</li>
+                        <li>— "How will success be measured (KPIs)?"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-auto border-t border-zinc-800 pt-6 flex justify-between items-center">
+            <div class="text-[10px] font-black uppercase text-yellow-400">Final Ask: "Do you have any concerns about my ability to be successful?"</div>
+            <div class="ttr-logo text-lg">TTR</div>
+        </div>
+    </div>
+
+</body>
+</html>
