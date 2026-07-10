@@ -1,346 +1,620 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TTR - The Tech Recruiters | Interview Blueprint</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
-        
-        :root {
-            --ttr-black: #000000;
-            --ttr-white: #FFFFFF;
-            --ttr-yellow: #FFFF00;
-            --ttr-gray: #1a1a1a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tech Recruiters – How to Nail Your Tech Interview</title>
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --yellow: #f7f400;
+    --yellow-bright: #ffff00;
+    --muted: #aaaaaa;
+    --card-bg: #111111;
+    --border: #2a2a2a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--black); color: var(--white); }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #111;
-            color: var(--ttr-white);
-            margin: 0;
-            padding: 0;
-        }
+  /* PRINT */
+  @media print {
+    nav, .progress-bar-wrap, .nav-btns, #printBtn { display: none !important; }
+    .section { display: block !important; page-break-after: always; }
+    body { background: white; color: black; }
+    .card { border: 1px solid #ccc; background: white; color: black; }
+    header { background: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .highlight-box { background: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 
-        .page {
-            width: 100%;
-            max-width: 850px;
-            min-height: 1100px;
-            background: var(--ttr-black);
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-            padding: 60px;
-            display: flex;
-            flex-direction: column;
-            border: 1px solid #333;
-        }
+  /* HEADER */
+  header {
+    background: var(--black);
+    padding: 40px 24px 32px;
+    text-align: center;
+    border-bottom: 3px solid var(--yellow);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Geometric bg shapes */
+  header::before {
+    content: '';
+    position: absolute; top: -30px; left: -30px;
+    width: 110px; height: 110px;
+    border: 3px solid var(--yellow-bright);
+    border-radius: 50%; opacity: .25;
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: -20px; right: 20px;
+    width: 70px; height: 70px;
+    background: var(--yellow); opacity: .12;
+  }
 
-        /* Branding: TTR Compressed Logo */
-        .ttr-logo {
-            font-weight: 700;
-            font-size: 42px;
-            letter-spacing: -6px; /* Compressed letters */
-            display: inline-block;
-            line-height: 1;
-            color: var(--ttr-white);
-        }
+  /* TTR LOGO */
+  .ttr-logo {
+    display: inline-flex; align-items: flex-end; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .ttr-logo svg { width: 72px; height: 44px; }
 
-        .section-header {
-            background-color: var(--ttr-yellow);
-            color: var(--ttr-black);
-            padding: 8px 16px;
-            display: inline-block;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
+  header h1 {
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    line-height: 1.2;
+  }
+  header p {
+    margin-top: 8px;
+    font-size: .95rem;
+    color: var(--white);
+    opacity: .75;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .brand-name {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 12px;
+  }
 
-        .outline-box {
-            border: 1px solid var(--ttr-white);
-            padding: 20px;
-            position: relative;
-        }
+  /* PRINT BUTTON */
+  #printBtn {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--yellow); color: var(--black);
+    border: none; border-radius: 6px; padding: 7px 14px;
+    font-size: .78rem; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer;
+    transition: background .2s;
+  }
+  #printBtn:hover { background: var(--yellow-bright); }
 
-        .yellow-dot {
-            width: 12px;
-            height: 12px;
-            background: var(--ttr-yellow);
-            display: inline-block;
-            margin-right: 8px;
-        }
+  /* NAV */
+  nav {
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    background: #0a0a0a; padding: 10px 14px;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+  nav button {
+    background: transparent;
+    border: 1px solid #333;
+    color: var(--muted);
+    padding: 5px 14px; border-radius: 3px;
+    cursor: pointer; font-size: .78rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all .2s;
+  }
+  nav button:hover { border-color: var(--yellow); color: var(--yellow); }
+  nav button.active { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
 
-        /* Geometric Motif Backgrounds */
-        .geo-shape-1 {
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            border: 2px solid var(--ttr-yellow);
-            top: -50px;
-            right: -50px;
-            border-radius: 50%;
-            opacity: 0.5;
-        }
+  /* PROGRESS */
+  .progress-bar-wrap { background: #0a0a0a; padding: 0 16px 10px; border-bottom: 1px solid var(--border); }
+  .progress-bar-track { background: #222; border-radius: 2px; height: 4px; }
+  .progress-bar-fill { height: 4px; border-radius: 2px; background: var(--yellow); transition: width .4s ease; }
+  .progress-label { color: #555; font-size: .7rem; margin-top: 4px; text-align: right; letter-spacing: 1px; text-transform: uppercase; }
 
-        .geo-shape-2 {
-            position: absolute;
-            width: 100px;
-            height: 100px;
-            background: var(--ttr-yellow);
-            bottom: 40px;
-            right: -20px;
-            opacity: 0.2;
-        }
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
 
-        .interactive-prep {
-            background: var(--ttr-gray);
-            border-left: 4px solid var(--ttr-yellow);
-            padding: 15px;
-            margin-bottom: 15px;
-        }
+  /* SECTION */
+  .section { display: none; animation: fadeIn .3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 
-        .question-item {
-            border-bottom: 1px solid #333;
-            padding: 12px 0;
-            display: flex;
-            align-items: flex-start;
-        }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--yellow);
+  }
+  .section-icon { font-size: 1.8rem; }
+  .section-header h2 {
+    font-size: 1.3rem; color: var(--white);
+    font-weight: 900; text-transform: uppercase; letter-spacing: 2px;
+  }
+  .section-header .sub { font-size: .82rem; color: var(--muted); margin-top: 3px; letter-spacing: .5px; }
 
-        .label-tag {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 6px;
-            background: #333;
-            margin-right: 10px;
-            border-radius: 2px;
-            color: #aaa;
-            text-transform: uppercase;
-        }
+  /* CARDS */
+  .card {
+    background: var(--card-bg);
+    border-radius: 4px; padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--white);
+  }
+  .card.yellow { border-left-color: var(--yellow); }
+  .card.accent { border-left-color: var(--yellow-bright); }
+  .card h3 {
+    font-size: .88rem; color: var(--yellow);
+    margin-bottom: 10px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1.5px;
+  }
+  .card p, .card li { font-size: .9rem; color: var(--white); line-height: 1.7; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 5px; }
+  .card em { color: var(--muted); font-style: italic; }
 
-        @media print {
-            body { background: white; }
-            .page { border: none; margin: 0; width: 100%; height: 100%; box-shadow: none; }
-            .no-print { display: none; }
-        }
-    </style>
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--card-bg); border-radius: 4px; padding: 12px 14px;
+    margin-bottom: 8px; cursor: pointer; transition: background .15s;
+    border: 1px solid var(--border);
+  }
+  .checklist-item:hover { background: #1a1a1a; }
+  .checklist-item.done .item-text { text-decoration: line-through; color: #555; }
+  .check-box {
+    width: 20px; height: 20px; min-width: 20px; border-radius: 3px;
+    border: 2px solid #444; display: flex; align-items: center;
+    justify-content: center; font-size: .8rem; transition: all .2s;
+  }
+  .checklist-item.done .check-box { background: var(--yellow); border-color: var(--yellow); color: var(--black); font-weight: 900; }
+  .item-text { font-size: .88rem; line-height: 1.55; color: var(--white); padding-top: 1px; }
+
+  /* Q&A ACCORDION */
+  .qa-item { background: var(--card-bg); border-radius: 4px; margin-bottom: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .qa-q {
+    padding: 13px 16px; cursor: pointer; font-weight: 700; font-size: .88rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--white); background: var(--card-bg); transition: background .2s;
+    user-select: none; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .qa-q:hover { background: #1a1a1a; }
+  .qa-q .arrow { font-size: .75rem; transition: transform .3s; color: var(--yellow); }
+  .qa-q.open .arrow { transform: rotate(180deg); }
+  .qa-a { display: none; padding: 12px 16px 16px; font-size: .88rem; line-height: 1.7; color: #ccc; border-top: 1px solid var(--border); }
+  .qa-a.open { display: block; animation: fadeIn .2s; }
+  .qa-tag {
+    display: inline-block; font-size: .68rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 2px; margin-right: 8px;
+    vertical-align: middle; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .tag-fit { background: var(--yellow); color: var(--black); }
+  .tag-people { background: #fff; color: #000; }
+  .tag-skill { background: #333; color: var(--yellow); border: 1px solid var(--yellow); }
+  .tag-caution { background: #ff3c3c; color: white; }
+
+  /* TIPS GRID */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .tip-card {
+    background: var(--card-bg); border-radius: 4px; padding: 16px;
+    border: 1px solid var(--border); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .tip-card::after {
+    content: ''; position: absolute; bottom: -10px; right: -10px;
+    width: 40px; height: 40px; border: 2px solid var(--yellow);
+    opacity: .15;
+  }
+  .tip-icon { font-size: 1.7rem; margin-bottom: 8px; }
+  .tip-card h4 { font-size: .82rem; font-weight: 800; color: var(--yellow); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .tip-card p { font-size: .8rem; color: #aaa; line-height: 1.55; }
+
+  /* Q BANK */
+  .q-bank-filter { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .filter-btn {
+    padding: 5px 13px; border-radius: 2px; border: 1px solid #333;
+    background: transparent; color: #aaa; cursor: pointer; font-size: .75rem;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+  .q-row {
+    background: var(--card-bg); border-radius: 3px; padding: 11px 14px;
+    margin-bottom: 7px; font-size: .88rem; display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border); color: var(--white);
+  }
+
+  /* NAV BUTTONS */
+  .nav-btns { display: flex; justify-content: space-between; margin-top: 26px; }
+  .btn { padding: 9px 20px; border-radius: 3px; border: none; cursor: pointer; font-weight: 800; font-size: .82rem; letter-spacing: 1px; text-transform: uppercase; transition: all .2s; }
+  .btn-primary { background: var(--yellow); color: var(--black); }
+  .btn-primary:hover { background: var(--yellow-bright); }
+  .btn-secondary { background: transparent; color: var(--white); border: 1px solid #444; }
+  .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: var(--yellow); color: var(--black);
+    border-radius: 4px; padding: 22px 24px; margin-bottom: 16px;
+    position: relative; overflow: hidden;
+  }
+  .highlight-box::before {
+    content: ''; position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(0,0,0,.08);
+  }
+  .highlight-box h3 { font-size: .95rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .highlight-box p { font-size: .88rem; line-height: 1.7; color: #111; }
+
+  /* LABEL */
+  .section-label {
+    font-size: .68rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 6px;
+  }
+</style>
 </head>
 <body>
 
-    <div class="no-print text-center py-4 bg-black border-b border-zinc-800 sticky top-0 z-50">
-        <button onclick="window.print()" class="px-6 py-2 bg-yellow-400 text-black font-bold rounded-sm hover:bg-yellow-300 transition-colors uppercase text-sm">
-            <i class="fas fa-file-pdf mr-2"></i> Download PDF Blueprint
-        </button>
+<header>
+  <button id="printBtn" onclick="window.print()">🖨 Print / Save PDF</button>
+
+  <!-- TTR Logo: letters touching at top bar -->
+  <div class="ttr-logo">
+    <svg viewBox="0 0 90 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shared top bar -->
+      <rect x="0" y="0" width="90" height="7" fill="white"/>
+      <!-- T1 stem -->
+      <rect x="10" y="7" width="7" height="30" fill="white"/>
+      <!-- T2 stem -->
+      <rect x="37" y="7" width="7" height="30" fill="white"/>
+      <!-- R arch -->
+      <path d="M64 7 H80 Q90 7 90 17 Q90 27 80 27 H64 Z" fill="white"/>
+      <!-- R leg -->
+      <rect x="64" y="7" width="7" height="30" fill="white"/>
+      <!-- R kick -->
+      <polygon points="71,27 90,37 83,37 64,27" fill="white"/>
+    </svg>
+  </div>
+
+  <h1>How to Nail Your Tech Interview</h1>
+  <p>Your complete step-by-step guide to landing the role</p>
+  <div class="brand-name">The Tech Recruiters</div>
+</header>
+
+<nav id="mainNav">
+  <button class="active" onclick="goTo(0)">Prep</button>
+  <button onclick="goTo(1)">During</button>
+  <button onclick="goTo(2)">Sell Yourself</button>
+  <button onclick="goTo(3)">Q&A Scenarios</button>
+  <button onclick="goTo(4)">Your Questions</button>
+  <button onclick="goTo(5)">Wrap Up</button>
+</nav>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width:17%"></div></div>
+  <div class="progress-label" id="progressLabel">Step 1 of 6</div>
+</div>
+
+<main>
+
+<!-- SECTION 0: PREP -->
+<div class="section active" id="s0">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div><h2>Tech Interview Prep</h2><div class="sub">Do this before the interview — every time.</div></div>
+  </div>
+
+  <div class="card yellow">
+    <h3>🔍 Research the Company</h3>
+    <ul>
+      <li>Read recent news, blogs, and press releases</li>
+      <li>Learn their key services, products, and top competitors</li>
+      <li>Join their communities on Discord, LinkedIn, and Twitter</li>
+      <li>Research your future manager, department heads, and CEO on LinkedIn</li>
+      <li>Send a thoughtful LinkedIn message before the interview: <em>"Hi [Name], I've been doing a lot of research on [Company] and am looking forward to speaking with you tomorrow."</em></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🪞 Know Yourself</h3>
+    <ul>
+      <li>Identify your strengths, weaknesses, successes, and failures</li>
+      <li>Clarify your interests, skills, and values</li>
+      <li>Reflect on your short and long-term goals — practice interview answers around them</li>
+      <li>Ask yourself: <strong>How are you different from other candidates? What makes you stand out?</strong> Write a list.</li>
+    </ul>
+  </div>
+
+  <div class="card accent">
+    <h3>⏰ Logistics & Practice</h3>
+    <ul>
+      <li>Arrive 5–10 minutes early to the virtual interview — your interviewer is notified</li>
+      <li>Memorize your resume; be able to walk through your background fluidly</li>
+      <li>Practice by explaining your background to a friend or in the mirror</li>
+      <li><strong>Smile while you practice</strong> — warmth comes through in your voice and tone</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏢 Culture Check</h3>
+    <p>Company culture is the #1 reason for turnover. Make sure the people you'll be working with share your values. Do your homework — it matters as much as the salary.</p>
+  </div>
+
+  <div class="section-label" style="margin-top:20px;">Prep Checklist — tap to check off</div>
+  <div id="prepChecklist"></div>
+
+  <div class="nav-btns">
+    <span></span>
+    <button class="btn btn-primary" onclick="goTo(1)">Next: During →</button>
+  </div>
+</div>
+
+<!-- SECTION 1: DURING -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-icon">🎤</div>
+    <div><h2>During the Interview</h2><div class="sub">What to do once you're in the room (or on camera).</div></div>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-icon">😊</div><h4>Greet with Warmth</h4><p>Smile, wave, and thank them for the opportunity to speak with you.</p></div>
+    <div class="tip-card"><div class="tip-icon">📷</div><h4>Body Language</h4><p>Lean forward into the camera — it signals engagement and genuine interest.</p></div>
+    <div class="tip-card"><div class="tip-icon">💪</div><h4>Flip Weaknesses</h4><p>If weaknesses come up, focus on how you've turned them into strengths.</p></div>
+    <div class="tip-card"><div class="tip-icon">🧘</div><h4>Be Yourself</h4><p>You'll be working closely with this team — they'll find out who you are. Authenticity wins.</p></div>
+    <div class="tip-card"><div class="tip-icon">🌟</div><h4>Confident, Not Cocky</h4><p>Focus on your strengths. Only acknowledge weaknesses if the interviewer brings them up.</p></div>
+    <div class="tip-card"><div class="tip-icon">✍️</div><h4>Write It Down</h4><p>Writing your answers before the interview commits them to long-term memory.</p></div>
+  </div>
+
+  <div class="card yellow" style="margin-top:16px;">
+    <h3>💬 End of Interview</h3>
+    <p>Most interviewers will ask if you have any questions. <strong>Always have questions ready.</strong> We cover the best ones in the "Your Questions" section.</p>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" onclick="goTo(0)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(2)">Next: Sell Yourself →</button>
+  </div>
+</div>
+
+<!-- SECTION 2: SELL YOURSELF -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-icon">💡</div>
+    <div><h2>Sell Yourself</h2><div class="sub">Practice these questions until they feel natural.</div></div>
+  </div>
+
+  <div class="q-bank-filter">
+    <button class="filter-btn active" onclick="filterQ('all',this)">All</button>
+    <button class="filter-btn" onclick="filterQ('fit',this)">Good Fit</button>
+    <button class="filter-btn" onclick="filterQ('people',this)">People Skills</button>
+    <button class="filter-btn" onclick="filterQ('skill',this)">Skills</button>
+    <button class="filter-btn" onclick="filterQ('caution',this)">⚠ Caution</button>
+  </div>
+
+  <div id="qBank"></div>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Next: Q&A Scenarios →</button>
+  </div>
+</div>
+
+<!-- SECTION 3: Q&A SCENARIOS -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-icon">❓</div>
+    <div><h2>Q &amp; A Scenarios</h2><div class="sub">How to handle the tricky ones with confidence.</div></div>
+  </div>
+
+  <div id="qaAccordion"></div>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Next: Your Questions →</button>
+  </div>
+</div>
+
+<!-- SECTION 4: YOUR QUESTIONS -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-icon">🙋</div>
+    <div><h2>Your Turn — Questions to Ask</h2><div class="sub">Your questions are as telling as your answers.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Why This Matters</h3>
+    <p>Insightful questions demonstrate your abilities and desire for the role. They also help you evaluate if this company is right for <em>you</em>. Ask about both the organization and the specifics of the role.</p>
+  </div>
+
+  <div class="card yellow">
+    <h3>🏢 About the Organization</h3>
+    <ul>
+      <li>How do you compare to your top competitor? Who is it?</li>
+      <li>What are the company's short and long-term goals, and how can I help achieve them?</li>
+      <li>What is leadership like? How would you describe the team environment?</li>
+      <li>What makes people stay at this company?</li>
+    </ul>
+  </div>
+
+  <div class="card accent">
+    <h3>📌 About the Role</h3>
+    <ul>
+      <li>To whom will I report?</li>
+      <li>How can I exceed your expectations in my first three months?</li>
+      <li>What made the previous person in this role successful, and what do they do now?</li>
+      <li>What recent projects would I be working on?</li>
+      <li>How will my success be measured? Are there KPIs?</li>
+    </ul>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(5)">Next: The Wrap Up →</button>
+  </div>
+</div>
+
+<!-- SECTION 5: WRAP UP -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-icon">✅</div>
+    <div><h2>The Wrap Up</h2><div class="sub">Close the interview strong.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>💬 Closing Questions to Ask Your Interviewer</h3>
+    <ul>
+      <li>Why did you join this company?</li>
+      <li>What's one thing you wish you'd known before joining?</li>
+      <li>How long have you worked here?</li>
+      <li>Can you tell me about your background and how you got to where you are?</li>
+      <li>What's your management style?</li>
+      <li>Are there things you'd like to change about the organization?</li>
+      <li>Based on our conversation, do you think I'm a competitive candidate?</li>
+      <li>Do you think I'll fit in with the culture?</li>
+      <li>What's the next step after this interview?</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <h3>🔑 The One Question You Should Always Ask Last</h3>
+    <p>"Do you have any concerns about my ability to be successful in this position?"<br><br>This gives you immediate, honest feedback and shows confidence and self-awareness. Never leave without asking it.</p>
+  </div>
+
+  <div class="card yellow">
+    <h3>🎉 You've Got This!</h3>
+    <p>Research done. Answers practiced. Questions prepared. Walk in confident, be yourself, and show them exactly why you're the right person for this role.</p>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" onclick="goTo(4)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(0)">🔄 Start Over</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+const prepItems = [
+  "Read recent company news and blogs",
+  "Identified their key services, products, and competitors",
+  "Joined their Discord, LinkedIn, and Twitter communities",
+  "Researched future manager, department heads, and CEO on LinkedIn",
+  "Sent a thoughtful LinkedIn message to the hiring manager",
+  "Listed my strengths, weaknesses, skills, and values",
+  "Reflected on short and long-term goals",
+  "Prepared answers that address those goals",
+  "Made a list of what makes me stand out",
+  "Memorized and can walk through my resume",
+  "Practiced out loud (friend or mirror)",
+  "Confirmed tech setup — joining 5–10 min early"
+];
+
+const qBankData = [
+  { tag:'fit', text:'Why are you interested in this role?' },
+  { tag:'fit', text:'What do you know about our company?' },
+  { tag:'fit', text:'Why should we hire you?' },
+  { tag:'fit', text:'What types of challenges do you like to face in a job?' },
+  { tag:'fit', text:'What gets you out of bed in the morning?' },
+  { tag:'fit', text:'What type of positions are you applying to besides this one?' },
+  { tag:'fit', text:'What has been your favorite job or responsibility so far?' },
+  { tag:'people', text:'Have you managed people before? How many? What were your biggest challenges?' },
+  { tag:'people', text:'Have you ever had to deal with an angry customer? How did you handle it?' },
+  { tag:'people', text:'Have you ever had a problem with a co-worker? How did you address it?' },
+  { tag:'people', text:'What would your current or last boss say about you?' },
+  { tag:'people', text:'Describe a team project that demonstrates your management skills.' },
+  { tag:'people', text:'How well do you take direction?' },
+  { tag:'skill', text:'What is your biggest or most important achievement?' },
+  { tag:'skill', text:'Give me an example of a problem you solved and the process you used.' },
+  { tag:'skill', text:'Explain a time when your idea contributed to a company goal.' },
+  { tag:'skill', text:'How do you feel about an ambiguous work environment?' },
+  { tag:'skill', text:'How has your education and experience prepared you for this role?' },
+  { tag:'skill', text:'How do you organize your week and prioritize your work?' },
+  { tag:'skill', text:'How do you like to be managed?' },
+  { tag:'skill', text:'What does your desk look like?' },
+  { tag:'caution', text:'What do you dislike about your job?' },
+  { tag:'caution', text:'What makes you feel stressed and how do you handle it?' },
+  { tag:'caution', text:"What do you not like about your current boss or company?" },
+  { tag:'caution', text:'Why are you looking for new opportunities?' },
+  { tag:'caution', text:'Have you ever been fired?' },
+];
+
+const tagLabels = { fit:'Good Fit', people:'People Skills', skill:'Skills', caution:'Caution' };
+const tagClass  = { fit:'tag-fit', people:'tag-people', skill:'tag-skill', caution:'tag-caution' };
+
+const qaData = [
+  { cat:'Technical', q:'How would you go about solving [XYZ technical challenge]?', a:"Don't oversell yourself — honesty is the best policy. Interviewers ask this to see if you'll bluff. Highlight that you're coachable and unafraid to ask for help. Share examples of when you learned a new skill quickly. If you think you know the answer but aren't certain: \"I don't have direct experience with this exact scenario, but based on my experience with [related skill], I would approach it by...\"" },
+  { cat:'Job History', q:"Why are you looking to leave your current company?", a:"Don't trash-talk your current job, co-workers, or boss. Talk about seeking a bigger role, new challenges, or more opportunities for growth and training. Focus on what you're moving toward, not what you're running from." },
+  { cat:'Job History', q:"Why do you have a gap in your employment history?", a:"Whatever the reason, frame it around your commitment to finding the right long-term fit. Emphasize that you're not just chasing a bigger salary — you want to contribute meaningfully to the company's short and long-term goals." },
+  { cat:'Candidacy', q:"Why should we hire you?", a:"Showcase how your specific skills and experience match the job description point by point. Emphasize the value those skills will bring to the company and the role. Be concrete — use examples from your background." },
+  { cat:'Candidacy', q:"Do you prefer to work with a team or independently?", a:"Discuss your collaborative nature and make clear you can function well in both modes. You're happy to be an individual contributor and also thrive in autonomous settings. Teams win, but you don't need hand-holding." },
+  { cat:'Candidacy', q:"Can you share a time when you had to be creative and resourceful?", a:"Use the STAR method (Situation, Task, Action, Result). Pick a real example relevant to this role. Specificity is everything — generic answers don't stick." },
+];
+
+// CHECKLIST
+const checklistEl = document.getElementById('prepChecklist');
+let checkState = prepItems.map(() => false);
+function renderChecklist() {
+  checklistEl.innerHTML = '';
+  prepItems.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'checklist-item' + (checkState[i] ? ' done' : '');
+    d.onclick = () => { checkState[i] = !checkState[i]; renderChecklist(); };
+    d.innerHTML = `<div class="check-box">${checkState[i]?'✓':''}</div><div class="item-text">${item}</div>`;
+    checklistEl.appendChild(d);
+  });
+}
+renderChecklist();
+
+// Q BANK
+function renderQBank(filter) {
+  const el = document.getElementById('qBank');
+  el.innerHTML = '';
+  qBankData.filter(q => filter==='all'||q.tag===filter).forEach(q => {
+    const d = document.createElement('div');
+    d.className = 'q-row';
+    d.innerHTML = `<span class="qa-tag ${tagClass[q.tag]}">${tagLabels[q.tag]}</span><span style="flex:1">${q.text}</span>`;
+    el.appendChild(d);
+  });
+}
+renderQBank('all');
+function filterQ(f, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQBank(f);
+}
+
+// Q&A ACCORDION
+const accEl = document.getElementById('qaAccordion');
+qaData.forEach((item, i) => {
+  const d = document.createElement('div');
+  d.className = 'qa-item';
+  d.innerHTML = `
+    <div class="qa-q" id="qq${i}" onclick="toggleQA(${i})">
+      <span><span class="qa-tag tag-fit">${item.cat}</span>${item.q}</span>
+      <span class="arrow">▼</span>
     </div>
+    <div class="qa-a" id="qa${i}">${item.a}</div>`;
+  accEl.appendChild(d);
+});
+function toggleQA(i) {
+  document.getElementById('qq'+i).classList.toggle('open');
+  document.getElementById('qa'+i).classList.toggle('open');
+}
 
-    <!-- SIDE A: STRATEGIC PREPARATION -->
-    <div class="page">
-        <div class="geo-shape-1"></div>
-        
-        <!-- Header Section -->
-        <div class="flex justify-between items-end mb-16">
-            <div>
-                <div class="ttr-logo">TTR</div>
-                <div class="text-[10px] font-bold tracking-[4px] uppercase opacity-70">The Tech Recruiters</div>
-            </div>
-            <div class="text-right">
-                <h1 class="text-4xl font-black uppercase leading-none">How to Nail<br>Your Tech Prep</h1>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-12 gap-12">
-            <!-- Left Column: Prep & Body Language -->
-            <div class="col-span-7">
-                <div class="section-header">01 // Interview Prep</div>
-                
-                <div class="space-y-6">
-                    <div class="interactive-prep">
-                        <h4 class="font-black text-xs uppercase mb-1 flex items-center">
-                            <span class="yellow-dot"></span> Digital Ecosystem Research
-                        </h4>
-                        <p class="text-sm leading-relaxed opacity-80">
-                            Research recent blogs and competitors. Crucial: Join company communities on **Discord, LinkedIn, and Twitter**. Understanding their real-time culture is your biggest advantage.
-                        </p>
-                    </div>
-
-                    <div class="interactive-prep">
-                        <h4 class="font-black text-xs uppercase mb-1 flex items-center text-yellow-400">
-                            <span class="yellow-dot bg-white"></span> The Connection Move
-                        </h4>
-                        <p class="text-sm leading-relaxed opacity-80 italic">
-                            "Hi [Name], I've been researching Company XYZ and am looking forward to our discussion tomorrow." — Send this 24hrs before via LinkedIn.
-                        </p>
-                    </div>
-
-                    <div class="interactive-prep">
-                        <h4 class="font-black text-xs uppercase mb-1 flex items-center">
-                            <span class="yellow-dot"></span> Self-Mastery
-                        </h4>
-                        <p class="text-sm leading-relaxed opacity-80">
-                            Define your short and long-term goals. Map these goals directly to how you will help the company succeed.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="mt-12">
-                    <div class="section-header">02 // During the Interview</div>
-                    <div class="outline-box mt-4">
-                        <div class="flex gap-6">
-                            <div class="w-1/2">
-                                <h5 class="font-black text-[10px] uppercase text-yellow-400 mb-2">Remote Presence</h5>
-                                <p class="text-sm opacity-80">**Leaning forward** into the camera signals high engagement. Evaluation is harder remotely—you must over-communicate interest via body language.</p>
-                            </div>
-                            <div class="w-1/2">
-                                <h5 class="font-black text-[10px] uppercase text-yellow-400 mb-2">The Greeting</h5>
-                                <p class="text-sm opacity-80">Wave and smile immediately. Remote warmth starts with the first visual frame.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Column: Stand out facts -->
-            <div class="col-span-5 relative">
-                <div class="border-2 border-yellow-400 p-8 h-full flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-black text-2xl uppercase leading-tight mb-6">What Makes You Stand Out?</h4>
-                        <p class="text-sm opacity-70 mb-8">Arrive **5-10 minutes early** to the virtual lobby. Timeliness in tech is the first metric of reliability.</p>
-                        
-                        <div class="space-y-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-[2px] bg-yellow-400"></div>
-                                <span class="text-xs font-bold uppercase tracking-widest">Memorize Resume</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-[2px] bg-yellow-400"></div>
-                                <span class="text-xs font-bold uppercase tracking-widest">Mirror Practice</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-[2px] bg-yellow-400"></div>
-                                <span class="text-xs font-bold uppercase tracking-widest">Values Alignment</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-yellow-400 p-4 text-black font-black text-sm uppercase">
-                        Culture is the #1 reason for turnover. Verify alignment early.
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-auto flex justify-between items-center text-[10px] font-black tracking-widest uppercase opacity-40">
-            <span>The Tech Recruiters // 2026</span>
-            <span>Prep Strategy Document</span>
-        </div>
-    </div>
-
-    <!-- SIDE B: THE QUESTION DATABASE -->
-    <div class="page">
-        <div class="geo-shape-2"></div>
-        <div class="flex justify-between items-start mb-12">
-            <div class="ttr-logo">TTR</div>
-            <div class="text-right">
-                <div class="section-header">Q & A // Database</div>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-10">
-            <!-- Sell Yourself Section -->
-            <div>
-                <h3 class="text-xl font-black uppercase mb-6 border-b-4 border-yellow-400 pb-2">01 Sell Yourself</h3>
-                <div class="space-y-1">
-                    <div class="question-item">
-                        <span class="label-tag">Goal</span>
-                        <p class="text-xs font-bold">"Why should we hire you?"</p>
-                    </div>
-                    <div class="question-item">
-                        <span class="label-tag">Story</span>
-                        <p class="text-xs font-bold">"Share a time you were creative and resourceful."</p>
-                    </div>
-                    <div class="question-item">
-                        <span class="label-tag">Self</span>
-                        <p class="text-xs font-bold">"What gets you out of bed in the morning?"</p>
-                    </div>
-                    <div class="question-item">
-                        <span class="label-tag">Challenge</span>
-                        <p class="text-xs font-bold">"What challenges do you like to face?"</p>
-                    </div>
-                </div>
-
-                <div class="mt-12 bg-zinc-900 p-6 rounded-sm border-l-4 border-white">
-                    <h4 class="text-xs font-black uppercase mb-3 text-yellow-400">Caution Checklist</h4>
-                    <p class="text-[11px] leading-relaxed opacity-70">
-                        Interviewers use these to weed out candidates. Be careful with:<br>
-                        • "What do you dislike about your current boss?"<br>
-                        • "Why are you looking for new opportunities?"<br>
-                        • "Have you ever been fired?"
-                    </p>
-                </div>
-            </div>
-
-            <!-- Technical Challenge Section -->
-            <div>
-                <h3 class="text-xl font-black uppercase mb-6 border-b-4 border-white pb-2">02 Tech Challenge</h3>
-                <div class="space-y-1">
-                    <div class="question-item">
-                        <span class="label-tag">Logic</span>
-                        <p class="text-xs font-bold">"Give me an example of a problem you solved and your process."</p>
-                    </div>
-                    <div class="question-item">
-                        <span class="label-tag">Ambiguity</span>
-                        <p class="text-xs font-bold">"How do you feel about an ambiguous work environment?"</p>
-                    </div>
-                    <div class="question-item">
-                        <span class="label-tag">Process</span>
-                        <p class="text-xs font-bold">"How do you organize your week and prioritize work?"</p>
-                    </div>
-                    <div class="question-item">
-                        <span class="label-tag">Management</span>
-                        <p class="text-xs font-bold">"How do you like to be managed?"</p>
-                    </div>
-                </div>
-
-                <div class="mt-8 bg-yellow-400 p-6 text-black">
-                    <h4 class="text-xs font-black uppercase mb-2">The "Stumped" Response</h4>
-                    <p class="text-[11px] leading-tight font-bold">
-                        DO NOT LIE. Highlight that you are coachable. Share examples of when you learned a new technology quickly. Honesty is the only policy in technical debt discussions.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Your Turn Tool -->
-        <div class="mt-12 p-8 border border-zinc-800 bg-zinc-950 relative">
-            <div class="absolute -top-3 -left-3 w-6 h-6 bg-yellow-400"></div>
-            <h3 class="text-2xl font-black uppercase mb-6 italic">Insightful Questions: Your Turn</h3>
-            <div class="grid grid-cols-2 gap-8">
-                <div>
-                    <h5 class="text-[10px] font-black uppercase text-yellow-400 mb-3 tracking-widest">Focus: The Org</h5>
-                    <ul class="text-[11px] space-y-2 font-bold opacity-80 uppercase">
-                        <li>— "Who is your top competitor and why?"</li>
-                        <li>— "What makes people stay at this company?"</li>
-                        <li>— "What is the vibe of the team environment?"</li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="text-[10px] font-black uppercase text-yellow-400 mb-3 tracking-widest">Focus: The Role</h5>
-                    <ul class="text-[11px] space-y-2 font-bold opacity-80 uppercase">
-                        <li>— "How can I exceed expectations in 90 days?"</li>
-                        <li>— "What made the previous person successful?"</li>
-                        <li>— "How will success be measured (KPIs)?"</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-auto border-t border-zinc-800 pt-6 flex justify-between items-center">
-            <div class="text-[10px] font-black uppercase text-yellow-400">Final Ask: "Do you have any concerns about my ability to be successful?"</div>
-            <div class="ttr-logo text-lg">TTR</div>
-        </div>
-    </div>
-
+// NAV
+function goTo(idx) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===idx));
+  document.querySelectorAll('#mainNav button').forEach((b,i) => b.classList.toggle('active', i===idx));
+  const pct = Math.round(((idx+1)/6)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressLabel').textContent = `Step ${idx+1} of 6`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
 </body>
 </html>
